@@ -32,8 +32,6 @@ universal_db_api/
 ├── config/
 │   └── config.json                 # Single source of truth (immutable at runtime)
 ├── data/                           # Auto-created SQLite files land here
-├── tests/
-│   └── test_suite.py               # Full test suite (pytest-compatible)
 ├── run.py                          # Entry point — reads port from config
 └── requirements.txt
 ```
@@ -362,30 +360,6 @@ case "yourdb":
 | Result flooding | Configurable `max_result_rows` cap |
 | Config tampering | FrozenDict raises `TypeError` on any runtime mutation attempt |
 | Metadata pollution | Custom API definitions stored in isolated `sqlite_meta` database |
-
----
-
-## Running Tests
-
-```bash
-# With pytest installed
-pytest tests/ -v
-
-# Without pytest (stdlib only)
-python tests/test_suite.py
-```
-
-Test coverage includes:
-- FrozenDict immutability (setitem, setattr, delitem)
-- Config nested access and to_dict round-trip  
-- Identifier validation (allowlist + rejection cases)
-- SQL keyword blocking (DROP, TRUNCATE, ALTER, GRANT, EXEC)
-- Type coercion for all supported param types
-- SQLite adapter: insert/update/delete/filter/get_all/get_by_id/named params
-- Upsert semantics (insert path, update path, column preservation)
-- Custom API engine: create, list, get, update, execute, parameterized execute, delete
-- UNIQUE constraint enforcement on API names
-- Blocked SQL rejection at API creation time
 
 ---
 
