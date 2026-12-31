@@ -93,6 +93,6 @@ def _load_config(path: str | Path) -> FrozenDict:
 # ── Singleton ────────────────────────────────────────────────────────────────
 _CONFIG_PATH = os.environ.get(
     "APP_CONFIG_PATH",
-    Path(__file__).parent.parent / "config" / "config.json"
+    Path(__file__).parent.parent.parent / "config" / "config.json"
 )
 config: FrozenDict = _load_config(_CONFIG_PATH)

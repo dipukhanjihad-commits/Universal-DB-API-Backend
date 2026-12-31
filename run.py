@@ -17,6 +17,8 @@ def get_server_config() -> dict:
 
 
 if __name__ == "__main__":
+    if sys.stderr is None:  # the built exe has no console, so messages go to a file
+        sys.stdout = sys.stderr = open("server.log", "w", encoding="utf-8", buffering=1)
     import uvicorn
 
     server = get_server_config()
